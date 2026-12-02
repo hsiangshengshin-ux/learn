@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>紅藍隊數學大挑戰</title>
+<style>
+:root{--red:#e85b68;--red-dark:#bd3445;--blue:#4b8fe8;--blue-dark:#2864b5;--ink:#29334a;--paper:#fffaf1;--gold:#ffd76a}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;background:linear-gradient(135deg,#fff1d8,#eaf4ff);color:var(--ink);min-height:100vh}
+header{text-align:center;padding:26px 14px 16px}
+h1{margin:0;font-size:clamp(27px,5vw,43px);color:#34405a}
+.subtitle{margin:9px 0 0;font-size:16px;color:#667085}
+main{max-width:1100px;margin:0 auto;padding:12px 18px 36px}
+.topbar{display:flex;justify-content:center;gap:12px;align-items:center;flex-wrap:wrap;margin:8px 0 20px}
+.pill{background:#fff;border:2px solid #f1dfbd;border-radius:999px;padding:9px 17px;font-weight:800}
+.teams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.team{background:#fff;border-radius:24px;padding:20px;box-shadow:0 8px 24px #34405a16;border:4px solid transparent;min-width:0}
+.team.red{border-color:#f4a1a8}.team.blue{border-color:#9fc8fa}
+.team-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.team h2{margin:0;font-size:25px}
+.red h2{color:var(--red-dark)}.blue h2{color:var(--blue-dark)}
+.score{font-size:23px;font-weight:900;background:#fff6df;border-radius:14px;padding:7px 12px;white-space:nowrap}
+.progress{height:11px;background:#edf0f5;border-radius:20px;overflow:hidden;margin:15px 0 8px}
+.bar{height:100%;width:0%;transition:width .25s;border-radius:20px}
+.red .bar{background:var(--red)}.blue .bar{background:var(--blue)}
+.progress-label{font-size:14px;color:#697386;font-weight:700}
+.question{margin:22px 0 18px;background:var(--paper);border-radius:20px;padding:22px 12px;text-align:center}
+.question small{display:block;color:#8a795e;font-weight:800;margin-bottom:10px}
+.problem{font-size:clamp(38px,6vw,58px);font-weight:900;letter-spacing:3px}
+.answers{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.answer{border:0;border-radius:16px;padding:15px 8px;font-size:27px;font-weight:900;cursor:pointer;color:#34405a;background:#edf1f7;box-shadow:0 4px 0 #d7deea;transition:.12s}
+.red .answer:not(:disabled):hover{background:#ffe3e6}.blue .answer:not(:disabled):hover{background:#e1efff}
+.answer:active{transform:translateY(3px);box-shadow:0 1px 0 #d7deea}
+.answer:disabled{opacity:.65;cursor:default}
+.feedback{min-height:32px;text-align:center;font-weight:800;margin:14px 0 0;font-size:17px}
+.feedback.good{color:#198754}.feedback.bad{color:#d05b36}
+.done{display:none;text-align:center;padding:28px 12px;background:#f2fbf5;border-radius:18px;margin-top:20px}
+.done strong{font-size:26px;color:#198754;display:block;margin-bottom:8px}
+.controls{text-align:center;margin:24px 0 0}
+button.primary{border:0;background:#34405a;color:#fff;border-radius:999px;padding:14px 26px;font-size:18px;font-weight:900;cursor:pointer;box-shadow:0 5px 0 #202a3d}
+button.primary:hover{background:#465675}
+button:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
+.result{display:none;margin:20px auto 0;max-width:620px;background:#fff;border-radius:22px;padding:20px;text-align:center;box-shadow:0 8px 24px #34405a16}
+.result h2{margin:0 0 8px;font-size:28px}
+.result p{font-size:19px;margin:8px}
+.note{text-align:center;color:#667085;font-size:13px;margin-top:22px}
+@media(max-width:700px){.teams{grid-template-columns:1fr}.team{padding:16px}.team-head{align-items:flex-start}}
+</style>
+</head>
+<body>
+<header>
+  <h1>🌟 紅藍隊數學大挑戰 🌟</h1>
+  <p class="subtitle">一起動動腦！答對一題得 10 分，答錯可以再試一次！</p>
+</header>
+<main>
+  <div class="topbar">
+    <div class="pill" id="roundLabel">第 1 回合</div>
+    <div class="pill">每隊 10 題</div>
+    <div class="pill">答對 +10 分</div>
+  </div>
+  <section class="teams">
+    <article class="team red" id="redTeam">
+      <div class="team-head"><h2>🔴 紅隊</h2><div class="score">⭐ <span id="redScore">0</span> 分</div></div>
+      <div class="progress"><div class="bar" id="redBar"></div></div>
+      <div class="progress-label" id="redProgress">進度：0 / 10 題</div>
+      <div class="question" id="redQuestion">
+        <small id="redCount">第 1 題</small><div class="problem" id="redProblem">3 + 2 = ?</div>
+      </div>
+      <div class="answers" id="redAnswers"></div>
+      <div class="feedback" id="redFeedback" aria-live="polite"></div>
+      <div class="done" id="redDone"><strong>🎉 紅隊完成！</strong>太棒了，等藍隊完成！</div>
+    </article>
+    <article class="team blue" id="blueTeam">
+      <div class="team-head"><h2>🔵 藍隊</h2><div class="score">⭐ <span id="blueScore">0</span> 分</div></div>
+      <div class="progress"><div class="bar" id="blueBar"></div></div>
+      <div class="progress-label" id="blueProgress">進度：0 / 10 題</div>
+      <div class="question" id="blueQuestion">
+        <small id="blueCount">第 1 題</small><div class="problem" id="blueProblem">8 - 3 = ?</div>
+      </div>
+      <div class="answers" id="blueAnswers"></div>
+      <div class="feedback" id="blueFeedback" aria-live="polite"></div>
+      <div class="done" id="blueDone"><strong>🎉 藍隊完成！</strong>太棒了，等紅隊完成！</div>
+    </article>
+  </section>
+  <section class="result" id="result" aria-live="polite"></section>
+  <div class="controls"><button class="primary" id="newRound">🔄 開始新回合</button></div>
+  <p class="note">小提醒：兩隊題目不同、作答互不影響。完成一題就能立刻進入自己的下一題！</p>
+</main>
+<script>
+const TOTAL = 10;
+const teams = {
+  red: {index:0, score:0, questions:[], name:"紅隊"},
+  blue:{index:0, score:0, questions:[], name:"藍隊"}
+};
+let round = 1;
+
+function makeQuestion(){
+  const a = Math.floor(Math.random()*11);
+  const b = Math.floor(Math.random()*11);
+  const add = Math.random() < 0.5;
+  if(add){
+    // 讓答案維持在 0–10
+    const x = Math.floor(Math.random()*11);
+    const y = Math.floor(Math.random()*(11-x));
+    return {a:x,b:y,op:"+",answer:x+y};
+  }
+  const larger = Math.floor(Math.random()*11);
+  const smaller = Math.floor(Math.random()*(larger+1));
+  return {a:larger,b:smaller,op:"−",answer:larger-smaller};
+}
+function makeSet(){
+  const list=[];
+  while(list.length<TOTAL){
+    const q=makeQuestion();
+    if(!list.some(x=>x.a===q.a && x.b===q.b && x.op===q.op)) list.push(q);
+  }
+  return list;
+}
+function choicesFor(answer){
+  const pool = new Set([answer]);
+  while(pool.size<4) pool.add(Math.floor(Math.random()*11));
+  return [...pool].sort(()=>Math.random()-0.5);
+}
+function renderTeam(key){
+  const t=teams[key], cap=key[0].toUpperCase()+key.slice(1);
+  document.getElementById(key+"Score").textContent=t.score;
+  document.getElementById(key+"Progress").textContent=`進度：${t.index} / ${TOTAL} 題`;
+  document.getElementById(key+"Bar").style.width=(t.index/TOTAL*100)+"%";
+  const answers=document.getElementById(key+"Answers");
+  const questionBox=document.getElementById(key+"Question");
+  const done=document.getElementById(key+"Done");
+  const feedback=document.getElementById(key+"Feedback");
+  if(t.index>=TOTAL){
+    questionBox.style.display="none"; answers.style.display="none"; done.style.display="block";
+    feedback.textContent=""; feedback.className="feedback";
+    return;
+  }
+  questionBox.style.display="block"; answers.style.display="grid"; done.style.display="none";
+  const q=t.questions[t.index];
+  document.getElementById(key+"Count").textContent=`第 ${t.index+1} 題`;
+  document.getElementById(key+"Problem").textContent=`${q.a} ${q.op} ${q.b} = ?`;
+  answers.innerHTML="";
+  choicesFor(q.answer).forEach(value=>{
+    const btn=document.createElement("button");
+    btn.className="answer"; btn.type="button"; btn.textContent=value;
+    btn.addEventListener("click",()=>answerQuestion(key,value));
+    answers.appendChild(btn);
+  });
+}
+function answerQuestion(key,value){
+  const t=teams[key], feedback=document.getElementById(key+"Feedback");
+  if(t.index>=TOTAL) return;
+  const q=t.questions[t.index];
+  if(value===q.answer){
+    t.score+=10; t.index++;
+    feedback.textContent="答對了！🎉 +10 分，下一題出發！";
+    feedback.className="feedback good";
+    renderTeam(key);
+    // renderTeam resets feedback only on completion; restore success message for active question
+    if(t.index<TOTAL){feedback.textContent="答對了！🎉 +10 分，下一題出發！";feedback.className="feedback good";}
+    checkFinished();
+  }else{
+    feedback.textContent="再想一想喔！😊 不扣分，再選一次！";
+    feedback.className="feedback bad";
+  }
+}
+function checkFinished(){
+  if(teams.red.index===TOTAL && teams.blue.index===TOTAL){
+    const r=teams.red.score,b=teams.blue.score;
+    let headline=r>b?"🏆 紅隊獲勝！":b>r?"🏆 藍隊獲勝！":"🤝 平手！";
+    document.getElementById("result").innerHTML=`<h2>${headline}</h2><p>🔴 紅隊：${r} 分　｜　🔵 藍隊：${b} 分</p><p>兩隊都完成 10 題，大家都很棒！</p>`;
+    document.getElementById("result").style.display="block";
+  }
+}
+function startRound(){
+  round++;
+  teams.red={index:0,score:0,questions:makeSet(),name:"紅隊"};
+  teams.blue={index:0,score:0,questions:makeSet(),name:"藍隊"};
+  document.getElementById("roundLabel").textContent=`第 ${round} 回合`;
+  document.getElementById("result").style.display="none";
+  ["red","blue"].forEach(key=>{
+    const feedback=document.getElementById(key+"Feedback");
+    feedback.textContent="";feedback.className="feedback";
+    renderTeam(key);
+  });
+}
+document.getElementById("newRound").addEventListener("click",startRound);
+teams.red.questions=makeSet();
+teams.blue.questions=makeSet();
+renderTeam("red");renderTeam("blue");
+</script>
+</body>
+</html>
