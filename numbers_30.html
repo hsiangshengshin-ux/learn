@@ -69,7 +69,7 @@
       <div class="flex items-center justify-between bg-rose-500 text-white rounded-2xl px-4 py-2 shadow">
         <div class="flex items-center gap-2">
           <span class="text-3xl">☀️</span>
-          <span class="text-xl md:text-2xl font-black">Sun Team</span>
+          <span class="text-xl md:text-2xl font-black">太陽隊</span>
         </div>
         <div class="flex items-center gap-3">
           <span id="progressA" class="bg-rose-700/70 px-3 py-1 rounded-xl text-sm md:text-base font-bold">第 1 / 10 題</span>
@@ -81,7 +81,7 @@
       <div id="questionAreaA" class="my-4 flex-1 flex flex-col items-center justify-center bg-white/80 rounded-2xl p-4 border-2 border-rose-200 shadow-inner min-h-[210px]">
       </div>
 
-      <!-- 五選一超大觸控按鈕 -->
+      <!-- 四選一超大觸控按鈕 -->
       <div id="optionsA" class="grid grid-cols-2 gap-3">
       </div>
     </section>
@@ -92,7 +92,7 @@
       <div class="flex items-center justify-between bg-sky-500 text-white rounded-2xl px-4 py-2 shadow">
         <div class="flex items-center gap-2">
           <span class="text-3xl">⚡</span>
-          <span class="text-xl md:text-2xl font-black">Lightning Team</span>
+          <span class="text-xl md:text-2xl font-black">閃電隊</span>
         </div>
         <div class="flex items-center gap-3">
           <span id="progressB" class="bg-sky-700/70 px-3 py-1 rounded-xl text-sm md:text-base font-bold">第 1 / 10 題</span>
@@ -104,7 +104,7 @@
       <div id="questionAreaB" class="my-4 flex-1 flex flex-col items-center justify-center bg-white/80 rounded-2xl p-4 border-2 border-sky-200 shadow-inner min-h-[210px]">
       </div>
 
-      <!-- 五選一超大觸控按鈕 -->
+      <!-- 四選一超大觸控按鈕 -->
       <div id="optionsB" class="grid grid-cols-2 gap-3">
       </div>
     </section>
@@ -114,61 +114,61 @@
   <script>
     // 1~30 號動物資料（對照課本主角與位置）
     const animals = {
-      1:  { emoji: "🦒", name: "Giraffe" },
-      2:  { emoji: "🐘", name: "Elephant" },
-      3:  { emoji: "🐭", name: "Little Mouse" },
-      4:  { emoji: "🐗", name: "Wild Boar" },
-      5:  { emoji: "🦥", name: "Sloth" },
-      6:  { emoji: "🐧", name: "Penguin" },
-      7:  { emoji: "🦏", name: "Rhino" },
-      8:  { emoji: "🐥", name: "Duckling" },
-      9:  { emoji: "🐶", name: "Puppy" },
-      10: { emoji: "🐷", name: "Piglet" },
-      11: { emoji: "🦛", name: "Hippo" },
-      12: { emoji: "🐑", name: "Lamb" },
-      13: { emoji: "🦜", name: "Dodo" },
-      14: { emoji: "🐻", name: "Brown Bear" },
-      15: { emoji: "🐰", name: "Cool Bunny" },
-      16: { emoji: "🦝", name: "Pipi" },
-      17: { emoji: "🐤", name: "Red-Hat Duck" },
-      18: { emoji: "🐢", name: "Little Turtle" },
-      19: { emoji: "🐇", name: "Grey Bunny" },
-      20: { emoji: "🐹", name: "Marmot" },
-      21: { emoji: "🦁", name: "Danny" },
-      22: { emoji: "🐸", name: "Frog" },
-      23: { emoji: "🐕", name: "Spotted Dog" },
-      24: { emoji: "🦦", name: "Otter" },
-      25: { emoji: "🕊️", name: "White Dove" },
-      26: { emoji: "🦭", name: "Seal" },
-      27: { emoji: "🐱", name: "Kitty" },
-      28: { emoji: "🐨", name: "Koala" },
-      29: { emoji: "🦎", name: "Chameleon" },
-      30: { emoji: "🦫", name: "Beaver" }
+      1:  { emoji: "🦒", name: "長頸鹿" },
+      2:  { emoji: "🐘", name: "大象" },
+      3:  { emoji: "🐭", name: "小老鼠" },
+      4:  { emoji: "🐗", name: "野豬" },
+      5:  { emoji: "🦥", name: "樹懶" },
+      6:  { emoji: "🐧", name: "企鵝" },
+      7:  { emoji: "🦏", name: "犀牛" },
+      8:  { emoji: "🐥", name: "小黃鴨" },
+      9:  { emoji: "🐶", name: "小狗" },
+      10: { emoji: "🐷", name: "小豬" },
+      11: { emoji: "🦛", name: "河馬" },
+      12: { emoji: "🐑", name: "小綿羊" },
+      13: { emoji: "🦜", name: "多多" },
+      14: { emoji: "🐻", name: "棕熊" },
+      15: { emoji: "🐰", name: "酷兔" },
+      16: { emoji: "🦝", name: "皮皮" },
+      17: { emoji: "🐤", name: "紅帽鴨" },
+      18: { emoji: "🐢", name: "小烏龜" },
+      19: { emoji: "🐇", name: "小灰兔" },
+      20: { emoji: "🐹", name: "土撥鼠" },
+      21: { emoji: "🦁", name: "丹丹" },
+      22: { emoji: "🐸", name: "青蛙" },
+      23: { emoji: "🐕", name: "斑點狗" },
+      24: { emoji: "🦦", name: "水獺" },
+      25: { emoji: "🕊️", name: "白鴿" },
+      26: { emoji: "🦭", name: "海豹" },
+      27: { emoji: "🐱", name: "小花貓" },
+      28: { emoji: "🐨", name: "無尾熊" },
+      29: { emoji: "🦎", name: "變色龍" },
+      30: { emoji: "🦫", name: "海狸" }
     };
 
-    // Sun Team 10 題獨立題庫
+    // 太陽隊 10 題獨立題庫
     const questionsA = [
       { seq: [1, 2, "?", 4], target: 3, dir: "→", options: [3, 5, 6, 1] },
       { seq: [6, "?", 8, 9], target: 7, dir: "→", options: [5, 7, 10, 4] },
       { seq: [9, 10, "?", 12], target: 11, dir: "↪", options: [11, 9, 13, 20] },
       { seq: [15, "?", 13, 12], target: 14, dir: "←", options: [14, 16, 11, 17] },
-      { badge: "Dodo", seq: [14, "?", 12], target: 13, dir: "←", options: [13, 15, 11, 21] },
-      { badge: "Pipi", seq: [15, "?", 17], target: 16, dir: "↩", options: [16, 14, 18, 13] },
+      { badge: "多多", seq: [14, "?", 12], target: 13, dir: "←", options: [13, 15, 11, 21] },
+      { badge: "皮皮", seq: [15, "?", 17], target: 16, dir: "↩", options: [16, 14, 18, 13] },
       { seq: [17, 18, "?", 20], target: 19, dir: "→", options: [19, 16, 21, 15] },
       { seq: [22, 23, "?", 25], target: 24, dir: "↪", options: [24, 21, 26, 20] },
       { seq: [28, "?", 26, 25], target: 27, dir: "←", options: [27, 29, 24, 30] },
       { seq: [29, "?", 27], target: 28, dir: "←", options: [28, 30, 26, 18] }
     ];
 
-    // Lightning Team 10 題獨立題庫（難度與結構均衡但題目不同）
+    // 閃電隊 10 題獨立題庫（難度與結構均衡但題目不同）
     const questionsB = [
       { seq: [3, 4, "?", 6], target: 5, dir: "→", options: [5, 2, 7, 8] },
       { seq: [7, 8, "?", 10], target: 9, dir: "→", options: [9, 6, 11, 12] },
       { seq: [12, "?", 10, 9], target: 11, dir: "←", options: [11, 13, 8, 14] },
-      { badge: "Dodo", seq: [12, "?", 14], target: 13, dir: "→", options: [13, 16, 21, 15] },
-      { badge: "Pipi", seq: [17, "?", 15], target: 16, dir: "←", options: [16, 18, 13, 19] },
+      { badge: "多多", seq: [12, "?", 14], target: 13, dir: "→", options: [13, 16, 21, 15] },
+      { badge: "皮皮", seq: [17, "?", 15], target: 16, dir: "←", options: [16, 18, 13, 19] },
       { seq: [16, 17, "?", 19], target: 18, dir: "→", options: [18, 15, 20, 14] },
-      { badge: "Danny", seq: [20, "?", 22], target: 21, dir: "→", options: [21, 19, 23, 16] },
+      { badge: "丹丹", seq: [20, "?", 22], target: 21, dir: "→", options: [21, 19, 23, 16] },
       { seq: [21, 22, "?", 24], target: 23, dir: "→", options: [23, 20, 25, 26] },
       { seq: [26, "?", 24, 23], target: 25, dir: "←", options: [25, 27, 22, 28] },
       { seq: [28, 29, "?"], target: 30, dir: "→", options: [30, 27, 20, 25] }
@@ -178,14 +178,6 @@
       A: { idx: 0, score: 0, lock: false },
       B: { idx: 0, score: 0, lock: false }
     };
-
-    // 為每題自動補上第 5 個選項：取正確答案附近、且尚未出現過的數字
-    function withExtraOption(q) {
-      const taken = new Set([...q.options, ...q.seq.filter(x => x !== "?")]);
-      const near = [1, -1, 2, -2, 3, -3, 4, -4].map(d => q.target + d);
-      const extra = near.find(n => n >= 1 && n <= 30 && !taken.has(n));
-      return extra === undefined ? [...q.options] : [...q.options, extra];
-    }
 
     function shuffle(arr) {
       return [...arr].sort(() => Math.random() - 0.5);
@@ -262,10 +254,10 @@
         ? 'bg-rose-500 hover:bg-rose-600 border-rose-700 text-white'
         : 'bg-sky-500 hover:bg-sky-600 border-sky-700 text-white';
 
-      const shuffledOpts = shuffle(withExtraOption(q));
-      optArea.innerHTML = shuffledOpts.map((opt, i) => `
+      const shuffledOpts = shuffle(q.options);
+      optArea.innerHTML = shuffledOpts.map(opt => `
         <button onclick="handleAnswer('${team}', ${opt}, this)"
-          class="${i === 4 ? 'col-span-2' : ''} ${btnColor} active:translate-y-1 font-black text-3xl md:text-4xl py-4 rounded-2xl shadow-lg border-b-4 transition">
+          class="${btnColor} active:translate-y-1 font-black text-3xl md:text-4xl py-4 rounded-2xl shadow-lg border-b-4 transition">
           ${opt}
         </button>
       `).join("");
@@ -280,8 +272,7 @@
       if (chosen === q.target) {
         state[team].lock = true;
         state[team].score += 10;
-        const span = btnEl.classList.contains("col-span-2") ? "col-span-2 " : "";
-        btnEl.className = span + "bg-emerald-500 border-emerald-700 text-white font-black text-3xl md:text-4xl py-4 rounded-2xl shadow-lg border-b-4 scale-105 transition";
+        btnEl.className = "bg-emerald-500 border-emerald-700 text-white font-black text-3xl md:text-4xl py-4 rounded-2xl shadow-lg border-b-4 scale-105 transition";
         btnEl.textContent = `⭕ ${chosen}`;
 
         // 紙花特效
@@ -301,8 +292,7 @@
         state[team].lock = true;
         panel.classList.add('shake-box');
         const origClass = btnEl.className;
-        const span2 = btnEl.classList.contains("col-span-2") ? "col-span-2 " : "";
-        btnEl.className = span2 + "bg-slate-400 border-slate-600 text-white font-black text-3xl md:text-4xl py-4 rounded-2xl border-b-4 opacity-70";
+        btnEl.className = "bg-slate-400 border-slate-600 text-white font-black text-3xl md:text-4xl py-4 rounded-2xl border-b-4 opacity-70";
         btnEl.textContent = `❌ ${chosen}`;
 
         setTimeout(() => {
