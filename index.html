@@ -20,6 +20,7 @@
   html { scroll-behavior: smooth; }
   body { font-family: 'Noto Sans TC', sans-serif; background: var(--paper); color: var(--ink); min-height: 100vh; overflow-x: hidden; }
 
+
   header {
     position: relative; text-align: center;
     padding: 4rem 2rem 3rem;
@@ -44,18 +45,22 @@
   header p { margin-top: 1rem; font-size: 1rem; color: rgba(255,255,255,0.45); font-weight: 300; letter-spacing: 0.2em; position: relative; }
   .header-line { width: 60px; height: 2px; background: var(--gold); margin: 1.5rem auto 0; }
 
+
   nav { display: flex; justify-content: center; background: var(--ink); border-top: 1px solid rgba(255,255,255,0.06); padding-bottom: 0.5rem; flex-wrap: wrap; }
   nav a { color: rgba(255,255,255,0.55); text-decoration: none; font-size: 0.85rem; letter-spacing: 0.12em; padding: 0.8rem 1.5rem; transition: color 0.2s; position: relative; }
   nav a::after { content: ''; position: absolute; bottom: 0; left: 50%; right: 50%; height: 2px; background: var(--gold); transition: left 0.2s, right 0.2s; }
   nav a:hover { color: var(--gold-light); }
   nav a:hover::after { left: 1.5rem; right: 1.5rem; }
 
+
   .section-label { display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem; }
   .section-label h2 { font-family: 'Noto Serif TC', serif; font-size: 1.4rem; font-weight: 700; color: var(--accent); white-space: nowrap; }
   .section-label::after { content: ''; flex: 1; height: 1px; background: linear-gradient(to right, var(--gold-light), transparent); }
 
+
   main { max-width: 1100px; margin: 0 auto; padding: 3rem 1.5rem 4rem; }
   section { margin-bottom: 4rem; }
+
 
   /* Cards */
   .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; }
@@ -67,10 +72,12 @@
   .card-thumb.c3 { background: linear-gradient(135deg,#d5e8f0,#9dc4e0); }
   .card-thumb.c4 { background: linear-gradient(135deg,#f0d5e8,#e09dcc); }
   .card-thumb.c5 { background: linear-gradient(135deg,#fde0e3 0%,#fde0e3 50%,#dbeafe 50%,#dbeafe 100%); }
+  .card-thumb.c6 { background: linear-gradient(135deg,#d9f2d0,#a7e3a0); }
   .card-body { padding: 1rem 1.1rem 1.1rem; flex: 1; display: flex; flex-direction: column; }
   .card-body h3 { font-family: 'Noto Serif TC', serif; font-size: 1rem; font-weight: 700; color: var(--ink); margin-bottom: 0.4rem; }
   .card-body p { font-size: 0.8rem; color: var(--muted); line-height: 1.6; flex: 1; }
   .card-tag { display: inline-block; margin-top: 0.75rem; font-size: 0.7rem; letter-spacing: 0.08em; background: var(--paper2); color: var(--accent); border-radius: 99px; padding: 0.2rem 0.6rem; }
+
 
   /* Viewer */
   .viewer-wrap { background: #fff; border: 1px solid rgba(201,138,46,0.2); border-radius: var(--radius); overflow: hidden; box-shadow: 0 4px 24px rgba(26,16,8,0.06); }
@@ -84,8 +91,10 @@
   #viewer-section { display: none; }
   #viewer-section.active { display: block; }
 
+
   /* Album cards — NO iframe */
   .albums-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+
 
   .album-card {
     background: #fff;
@@ -97,6 +106,7 @@
     display: flex; flex-direction: column;
   }
   .album-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(26,16,8,0.1); }
+
 
   /* Cover image — clickable */
   .album-cover {
@@ -115,6 +125,7 @@
     transition: transform 0.4s;
   }
   .album-cover:hover img { transform: scale(1.04); }
+
 
   /* Overlay play button */
   .cover-overlay {
@@ -135,6 +146,7 @@
   }
   .album-cover:hover .play-btn { transform: scale(1.1); }
 
+
   /* Date badge on cover */
   .date-badge {
     position: absolute; bottom: 10px; left: 12px;
@@ -147,6 +159,7 @@
     backdrop-filter: blur(4px);
   }
 
+
   /* Album body */
   .album-body { padding: 1.1rem 1.2rem 1.2rem; flex: 1; display: flex; flex-direction: column; gap: 0.75rem; }
   .album-body-top { display: flex; align-items: center; gap: 0.7rem; }
@@ -155,6 +168,7 @@
   .album-icon.nana  { background: #f0d5e8; }
   .album-body h3 { font-family: 'Noto Serif TC', serif; font-size: 1rem; font-weight: 700; color: var(--ink); }
   .album-body p { font-size: 0.78rem; color: var(--muted); line-height: 1.5; }
+
 
   .open-btn {
     display: flex; align-items: center; justify-content: center; gap: 0.5rem;
@@ -171,6 +185,7 @@
   }
   .open-btn:hover { background: var(--accent); }
   .open-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+
 
   .albums-links { display: flex; flex-direction: column; gap: 0.75rem; }
   .album-link-row {
@@ -189,7 +204,9 @@
   .alr-text small { font-size: 0.78rem; color: var(--muted); }
   .alr-arrow { font-size: 1.2rem; color: var(--gold); flex-shrink: 0; }
 
+
   footer { text-align: center; padding: 2rem; font-size: 0.75rem; color: var(--muted); border-top: 1px solid rgba(201,138,46,0.15); letter-spacing: 0.1em; }
+
 
   @media (max-width: 600px) {
     header { padding: 2.5rem 1rem 2rem; }
@@ -200,6 +217,7 @@
 </head>
 <body>
 
+
 <header>
   <div class="header-deco">學</div>
   <h1>學習小天地</h1>
@@ -207,12 +225,15 @@
   <div class="header-line"></div>
 </header>
 
+
 <nav>
   <a href="#apps">學習應用</a>
   <a href="#photos">相簿回憶</a>
 </nav>
 
+
 <main>
+
 
   <!-- Learning Apps -->
   <section id="apps">
@@ -258,8 +279,17 @@
           <span class="card-tag">數學</span>
         </div>
       </div>
+      <div class="card" onclick="openViewer('https://hsiangshengshin-ux.github.io/learn/numbers_30.html','30 以內的數｜動物火車 PK 賽')">
+        <div class="card-thumb c6">🚂🦒</div>
+        <div class="card-body">
+          <h3>30 以內的數</h3>
+          <p>動物小火車兩隊 PK 賽，練習 1～30 的數序，找出缺少的車廂號碼。</p>
+          <span class="card-tag">數學</span>
+        </div>
+      </div>
     </div>
   </section>
+
 
   <!-- Viewer -->
   <section id="viewer-section">
@@ -274,9 +304,11 @@
     </div>
   </section>
 
+
   <!-- Google Photos -->
   <section id="photos">
     <div class="section-label"><h2>相簿回憶</h2></div>
+
 
     <div class="albums-links">
       <a class="album-link-row" href="https://photos.app.goo.gl/65FFZYPo9LFFyiWdA" target="_blank" rel="noopener">
@@ -298,9 +330,12 @@
     </div>
   </section>
 
+
 </main>
 
+
 <footer>© 學習小天地 · 陪伴孩子快樂學習每一天</footer>
+
 
 <script>
 function openViewer(url, title) {
@@ -315,6 +350,7 @@ function closeViewer() {
   document.getElementById('viewer-section').classList.remove('active');
   document.getElementById('viewer-frame').src = '';
 }
+
 
 // covers already set via HTML src; onerror hides broken images gracefully
 </script>

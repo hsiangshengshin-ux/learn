@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>8-3 數的順序｜動物小火車兩隊 PK 賽</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@700;900&display=swap');
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      user-select: none;
+      overflow-x: hidden;
+    }
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.7); }
+      50% { transform: scale(1.06); box-shadow: 0 0 18px 6px rgba(250, 204, 21, 0.9); }
+    }
+    .target-carriage {
+      animation: pulseGlow 1.4s infinite;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      75% { transform: translateX(8px); }
+    }
+    .shake-box {
+      animation: shake 0.35s ease-in-out;
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-sky-200 via-sky-100 to-amber-50 min-h-screen flex flex-col">
+
+  <!-- 頂部狀態與工具列 -->
+  <header class="bg-white/90 backdrop-blur shadow-md px-4 py-2 flex items-center justify-between border-b-4 border-amber-300">
+    <div class="flex items-center gap-2">
+      <span class="bg-emerald-500 text-white font-black px-3 py-1 rounded-full text-lg shadow">8-3</span>
+      <h1 class="text-xl md:text-2xl font-black text-slate-800 tracking-wide">🚂 動物火車 PK 賽</h1>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <button onclick="toggleFullMap()" class="bg-amber-400 hover:bg-amber-500 active:scale-95 text-slate-900 font-black px-4 py-2 rounded-2xl shadow-md border-b-4 border-amber-600 text-base md:text-lg transition">
+        🚂 看全圖
+      </button>
+      <button onclick="resetGame()" class="bg-slate-200 hover:bg-slate-300 active:scale-95 text-slate-700 font-black px-3 py-2 rounded-2xl text-sm md:text-base transition">
+        🔄 重玩
+      </button>
+    </div>
+  </header>
+
+  <!-- 全圖參考彈窗 (1~30 號 S 型動物小火車) -->
+  <div id="fullMapModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-5xl w-full p-5 shadow-2xl border-4 border-amber-400 max-h-[90vh] overflow-y-auto">
+      <div class="flex justify-between items-center mb-3">
+        <h2 class="text-2xl font-black text-slate-800">🚂 1～30 號動物小火車順序圖</h2>
+        <button onclick="toggleFullMap()" class="bg-rose-500 text-white font-black px-4 py-1.5 rounded-xl text-lg shadow">✖ 關閉</button>
+      </div>
+      <div id="fullMapGrid" class="space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- 主對戰區域：左右兩隊獨立題目 -->
+  <main class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-3 p-3">
+
+    <!-- 左側：太陽紅隊 -->
+    <section id="panelA" class="bg-gradient-to-b from-rose-50 to-orange-50 rounded-3xl border-4 border-rose-400 shadow-xl p-4 flex flex-col justify-between relative">
+      <!-- 隊伍計分板 -->
+      <div class="flex items-center justify-between bg-rose-500 text-white rounded-2xl px-4 py-2 shadow">
+        <div class="flex items-center gap-2">
+          <span class="text-3xl">☀️</span>
+          <span class="text-xl md:text-2xl font-black">Sun Team</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <span id="progressA" class="bg-rose-700/70 px-3 py-1 rounded-xl text-sm md:text-base font-bold">第 1 / 10 題</span>
+          <span id="scoreA" class="bg-yellow-300 text-rose-900 px-3 py-1 rounded-xl text-xl md:text-2xl font-black">0 分</span>
+        </div>
+      </div>
+
+      <!-- 題目圖像展示區 -->
+      <div id="questionAreaA" class="my-4 flex-1 flex flex-col items-center justify-center bg-white/80 rounded-2xl p-4 border-2 border-rose-200 shadow-inner min-h-[210px]">
+      </div>
+
+      <!-- 五選一超大觸控按鈕 -->
+      <div id="optionsA" class="grid grid-cols-2 gap-3">
+      </div>
+    </section>
+
+    <!-- 右側：閃電藍隊 -->
+    <section id="panelB" class="bg-gradient-to-b from-sky-50 to-indigo-50 rounded-3xl border-4 border-sky-400 shadow-xl p-4 flex flex-col justify-between relative">
+      <!-- 隊伍計分板 -->
+      <div class="flex items-center justify-between bg-sky-500 text-white rounded-2xl px-4 py-2 shadow">
+        <div class="flex items-center gap-2">
+          <span class="text-3xl">⚡</span>
+          <span class="text-xl md:text-2xl font-black">Lightning Team</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <span id="progressB" class="bg-sky-700/70 px-3 py-1 rounded-xl text-sm md:text-base font-bold">第 1 / 10 題</span>
+          <span id="scoreB" class="bg-yellow-300 text-sky-900 px-3 py-1 rounded-xl text-xl md:text-2xl font-black">0 分</span>
+        </div>
+      </div>
+
+      <!-- 題目圖像展示區 -->
+      <div id="questionAreaB" class="my-4 flex-1 flex flex-col items-center justify-center bg-white/80 rounded-2xl p-4 border-2 border-sky-200 shadow-inner min-h-[210px]">
+      </div>
+
+      <!-- 五選一超大觸控按鈕 -->
+      <div id="optionsB" class="grid grid-cols-2 gap-3">
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // 1~30 號動物資料（對照課本主角與位置）
+    const animals = {
+      1:  { emoji: "🦒", name: "Giraffe" },
+      2:  { emoji: "🐘", name: "Elephant" },
+      3:  { emoji: "🐭", name: "Little Mouse" },
+      4:  { emoji: "🐗", name: "Wild Boar" },
+      5:  { emoji: "🦥", name: "Sloth" },
+      6:  { emoji: "🐧", name: "Penguin" },
+      7:  { emoji: "🦏", name: "Rhino" },
+      8:  { emoji: "🐥", name: "Duckling" },
+      9:  { emoji: "🐶", name: "Puppy" },
+      10: { emoji: "🐷", name: "Piglet" },
+      11: { emoji: "🦛", name: "Hippo" },
+      12: { emoji: "🐑", name: "Lamb" },
+      13: { emoji: "🦜", name: "Dodo" },
+      14: { emoji: "🐻", name: "Brown Bear" },
+      15: { emoji: "🐰", name: "Cool Bunny" },
+      16: { emoji: "🦝", name: "Pipi" },
+      17: { emoji: "🐤", name: "Red-Hat Duck" },
+      18: { emoji: "🐢", name: "Little Turtle" },
+      19: { emoji: "🐇", name: "Grey Bunny" },
+      20: { emoji: "🐹", name: "Marmot" },
+      21: { emoji: "🦁", name: "Danny" },
+      22: { emoji: "🐸", name: "Frog" },
+      23: { emoji: "🐕", name: "Spotted Dog" },
+      24: { emoji: "🦦", name: "Otter" },
+      25: { emoji: "🕊️", name: "White Dove" },
+      26: { emoji: "🦭", name: "Seal" },
+      27: { emoji: "🐱", name: "Kitty" },
+      28: { emoji: "🐨", name: "Koala" },
+      29: { emoji: "🦎", name: "Chameleon" },
+      30: { emoji: "🦫", name: "Beaver" }
+    };
+
+    // Sun Team 10 題獨立題庫
+    const questionsA = [
+      { seq: [1, 2, "?", 4], target: 3, dir: "→", options: [3, 5, 6, 1] },
+      { seq: [6, "?", 8, 9], target: 7, dir: "→", options: [5, 7, 10, 4] },
+      { seq: [9, 10, "?", 12], target: 11, dir: "↪", options: [11, 9, 13, 20] },
+      { seq: [15, "?", 13, 12], target: 14, dir: "←", options: [14, 16, 11, 17] },
+      { badge: "Dodo", seq: [14, "?", 12], target: 13, dir: "←", options: [13, 15, 11, 21] },
+      { badge: "Pipi", seq: [15, "?", 17], target: 16, dir: "↩", options: [16, 14, 18, 13] },
+      { seq: [17, 18, "?", 20], target: 19, dir: "→", options: [19, 16, 21, 15] },
+      { seq: [22, 23, "?", 25], target: 24, dir: "↪", options: [24, 21, 26, 20] },
+      { seq: [28, "?", 26, 25], target: 27, dir: "←", options: [27, 29, 24, 30] },
+      { seq: [29, "?", 27], target: 28, dir: "←", options: [28, 30, 26, 18] }
+    ];
+
+    // Lightning Team 10 題獨立題庫（難度與結構均衡但題目不同）
+    const questionsB = [
+      { seq: [3, 4, "?", 6], target: 5, dir: "→", options: [5, 2, 7, 8] },
+      { seq: [7, 8, "?", 10], target: 9, dir: "→", options: [9, 6, 11, 12] },
+      { seq: [12, "?", 10, 9], target: 11, dir: "←", options: [11, 13, 8, 14] },
+      { badge: "Dodo", seq: [12, "?", 14], target: 13, dir: "→", options: [13, 16, 21, 15] },
+      { badge: "Pipi", seq: [17, "?", 15], target: 16, dir: "←", options: [16, 18, 13, 19] },
+      { seq: [16, 17, "?", 19], target: 18, dir: "→", options: [18, 15, 20, 14] },
+      { badge: "Danny", seq: [20, "?", 22], target: 21, dir: "→", options: [21, 19, 23, 16] },
+      { seq: [21, 22, "?", 24], target: 23, dir: "→", options: [23, 20, 25, 26] },
+      { seq: [26, "?", 24, 23], target: 25, dir: "←", options: [25, 27, 22, 28] },
+      { seq: [28, 29, "?"], target: 30, dir: "→", options: [30, 27, 20, 25] }
+    ];
+
+    let state = {
+      A: { idx: 0, score: 0, lock: false },
+      B: { idx: 0, score: 0, lock: false }
+    };
+
+    // 為每題自動補上第 5 個選項：取正確答案附近、且尚未出現過的數字
+    function withExtraOption(q) {
+      const taken = new Set([...q.options, ...q.seq.filter(x => x !== "?")]);
+      const near = [1, -1, 2, -2, 3, -3, 4, -4].map(d => q.target + d);
+      const extra = near.find(n => n >= 1 && n <= 30 && !taken.has(n));
+      return extra === undefined ? [...q.options] : [...q.options, extra];
+    }
+
+    function shuffle(arr) {
+      return [...arr].sort(() => Math.random() - 0.5);
+    }
+
+    function renderTeam(team) {
+      const qList = team === 'A' ? questionsA : questionsB;
+      const curIdx = state[team].idx;
+      const qArea = document.getElementById(`questionArea${team}`);
+      const optArea = document.getElementById(`options${team}`);
+      const progEl = document.getElementById(`progress${team}`);
+      const scoreEl = document.getElementById(`score${team}`);
+
+      scoreEl.textContent = `${state[team].score} 分`;
+
+      // 完成全部 10 題
+      if (curIdx >= qList.length) {
+        progEl.textContent = `完成 10 / 10 題`;
+        qArea.innerHTML = `
+          <div class="text-center py-4">
+            <div class="text-6xl mb-2">🏆</div>
+            <div class="text-3xl font-black text-amber-600">全部闖關成功！</div>
+            <div class="text-xl font-bold text-slate-600 mt-1">總得分：${state[team].score} 分</div>
+          </div>
+        `;
+        optArea.innerHTML = "";
+        return;
+      }
+
+      progEl.textContent = `第 ${curIdx + 1} / ${qList.length} 題`;
+      const q = qList[curIdx];
+
+      // 角色標籤（皮皮、多多、丹丹）
+      const badgeHtml = q.badge
+        ? `<div class="mb-2 bg-amber-300 text-amber-950 font-black px-4 py-1 rounded-full text-xl shadow-sm border-2 border-amber-500">⭐ ${q.badge} 在第幾號車廂？</div>`
+        : `<div class="mb-2 text-slate-400 font-black text-lg">方向：${q.dir}</div>`;
+
+      // 火車車廂串
+      const carriagesHtml = q.seq.map((item, i) => {
+        const isTarget = item === "?";
+        const num = isTarget ? q.target : item;
+        const animal = animals[num];
+        const arrow = i < q.seq.length - 1 ? `<span class="text-2xl font-black text-slate-400 mx-0.5">${q.dir}</span>` : "";
+
+        return `
+          <div class="flex items-center">
+            <div class="flex flex-col items-center">
+              <div class="text-3xl md:text-4xl -mb-1 drop-shadow">${animal.emoji}</div>
+              <div class="w-14 h-14 md:w-16 md:h-16 rounded-2xl flex items-center justify-center font-black text-2xl md:text-3xl border-4 shadow-md
+                ${isTarget
+                  ? 'bg-yellow-300 border-amber-500 text-rose-600 target-carriage'
+                  : 'bg-white border-slate-300 text-slate-800'}">
+                ${isTarget ? '?' : num}
+              </div>
+              <div class="flex gap-2 mt-1">
+                <span class="w-3 h-3 rounded-full bg-slate-700"></span>
+                <span class="w-3 h-3 rounded-full bg-slate-700"></span>
+              </div>
+            </div>
+            ${arrow}
+          </div>
+        `;
+      }).join("");
+
+      qArea.innerHTML = `
+        ${badgeHtml}
+        <div class="flex flex-wrap items-center justify-center gap-1 mt-1">
+          ${carriagesHtml}
+        </div>
+      `;
+
+      // 渲染四個超大數字按鈕
+      const btnColor = team === 'A'
+        ? 'bg-rose-500 hover:bg-rose-600 border-rose-700 text-white'
+        : 'bg-sky-500 hover:bg-sky-600 border-sky-700 text-white';
+
+      const shuffledOpts = shuffle(withExtraOption(q));
+      optArea.innerHTML = shuffledOpts.map((opt, i) => `
+        <button onclick="handleAnswer('${team}', ${opt}, this)"
+          class="${i === 4 ? 'col-span-2' : ''} ${btnColor} active:translate-y-1 font-black text-3xl md:text-4xl py-4 rounded-2xl shadow-lg border-b-4 transition">
+          ${opt}
+        </button>
+      `).join("");
+    }
+
+    function handleAnswer(team, chosen, btnEl) {
+      if (state[team].lock) return;
+      const qList = team === 'A' ? questionsA : questionsB;
+      const q = qList[state[team].idx];
+      const panel = document.getElementById(`panel${team}`);
+
+      if (chosen === q.target) {
+        state[team].lock = true;
+        state[team].score += 10;
+        const span = btnEl.classList.contains("col-span-2") ? "col-span-2 " : "";
+        btnEl.className = span + "bg-emerald-500 border-emerald-700 text-white font-black text-3xl md:text-4xl py-4 rounded-2xl shadow-lg border-b-4 scale-105 transition";
+        btnEl.textContent = `⭕ ${chosen}`;
+
+        // 紙花特效
+        confetti({
+          particleCount: 35,
+          spread: 55,
+          origin: { x: team === 'A' ? 0.25 : 0.75, y: 0.65 }
+        });
+
+        setTimeout(() => {
+          state[team].idx += 1;
+          state[team].lock = false;
+          renderTeam(team);
+        }, 650);
+      } else {
+        // 答錯搖晃提示與短暫冷卻
+        state[team].lock = true;
+        panel.classList.add('shake-box');
+        const origClass = btnEl.className;
+        const span2 = btnEl.classList.contains("col-span-2") ? "col-span-2 " : "";
+        btnEl.className = span2 + "bg-slate-400 border-slate-600 text-white font-black text-3xl md:text-4xl py-4 rounded-2xl border-b-4 opacity-70";
+        btnEl.textContent = `❌ ${chosen}`;
+
+        setTimeout(() => {
+          panel.classList.remove('shake-box');
+          btnEl.className = origClass;
+          btnEl.textContent = chosen;
+          state[team].lock = false;
+        }, 800);
+      }
+    }
+
+    // 建置全圖參考表（1~10 往右、11~16 往左、17~23 往右、24~30 往左，還原課本 S 型軌道）
+    function buildFullMap() {
+      const rows = [
+        { nums: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], dir: "→ 往右順數" },
+        { nums: [16, 15, 14, 13, 12, 11], dir: "← 轉彎往左" },
+        { nums: [17, 18, 19, 20, 21, 22, 23], dir: "→ 轉彎往右" },
+        { nums: [30, 29, 28, 27, 26, 25, 24], dir: "← 轉彎往左" }
+      ];
+
+      const container = document.getElementById("fullMapGrid");
+      container.innerHTML = rows.map(r => `
+        <div class="bg-sky-50 p-3 rounded-2xl border-2 border-sky-200">
+          <div class="text-sm font-black text-sky-700 mb-2">${r.dir}</div>
+          <div class="flex flex-wrap gap-2 justify-center">
+            ${r.nums.map(n => `
+              <div class="bg-white border-2 border-amber-400 rounded-xl px-2.5 py-1.5 text-center shadow-sm min-w-[64px]">
+                <div class="text-2xl">${animals[n].emoji}</div>
+                <div class="text-lg font-black text-slate-800">${n}</div>
+                <div class="text-xs font-bold text-slate-500">${animals[n].name}</div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function toggleFullMap() {
+      const modal = document.getElementById("fullMapModal");
+      modal.classList.toggle("hidden");
+    }
+
+    function resetGame() {
+      state = {
+        A: { idx: 0, score: 0, lock: false },
+        B: { idx: 0, score: 0, lock: false }
+      };
+      renderTeam('A');
+      renderTeam('B');
+    }
+
+    // 初始化
+    buildFullMap();
+    renderTeam('A');
+    renderTeam('B');
+  </script>
+</body>
+</html>
